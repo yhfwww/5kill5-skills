@@ -50,9 +50,16 @@ ai-novel-creator 写一篇 10000 字悬疑短篇
 
 ## DSH 插件
 
-[DSH插件/dsh-session-manager](DSH插件/dsh-session-manager/README.md) 是 DeepSeek Harness（DSH）Web UI 的会话管理插件，用于浏览已保存会话、查看详情并按二次确认删除会话。安装方式、实现原理、安全检查与已知限制见该目录下的 README。
+[DSH插件](DSH插件/README.md) 目录下是面向 DeepSeek Harness（DSH）Web 端的插件，均为可直接安装的 bundle：
 
-注意它的许可是 MIT，与仓库根目录不同。
+| 插件 | 用途 |
+|---|---|
+| [dsh-session-manager](DSH插件/dsh-session-manager/README.md) | 会话管理面板：浏览已保存会话、查看详情并按二次确认删除会话 |
+| [dsh-next-step-suggestion](DSH插件/dsh-next-step-suggestion/README.md) | Codex 风格「下一步建议」：Agent 正常结束一轮后，在空输入框中灰色预览一条可直接发送的后续指令，`Tab` 采纳为可编辑草稿 |
+
+安装方式、实现原理、安全检查与已知限制见各目录下的 README；合集约定见 [DSH插件/README.md](DSH插件/README.md)。
+
+注意这些插件的许可都是 MIT，与仓库根目录不同。
 
 ## 仓库结构
 
@@ -67,7 +74,10 @@ ai-novel-creator 写一篇 10000 字悬疑短篇
 ├── 追问/second-question/
 ├── 变更日志守护者/changelog-keeper/
 ├── 量化策略研发技能/quant-strategy-rd/
-└── DSH插件/dsh-session-manager/
+└── DSH插件/
+    ├── README.md
+    ├── dsh-session-manager/
+    └── dsh-next-step-suggestion/
 ```
 
 ## 使用须知
@@ -82,4 +92,4 @@ ai-novel-creator 写一篇 10000 字悬疑短篇
 
 ## 许可证
 
-仓库整体采用 [Apache License 2.0](LICENSE)。`DSH插件/dsh-session-manager/` 目录内为 MIT，以该目录自带的 `LICENSE` 为准。
+仓库整体采用 [Apache License 2.0](LICENSE)。`DSH插件/` 下的每个插件目录各自携带 MIT `LICENSE`，以该目录自带的文件为准。

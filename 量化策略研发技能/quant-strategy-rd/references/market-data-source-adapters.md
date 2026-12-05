@@ -32,15 +32,7 @@
 
 CryptoHFTData 适合历史加密资产研究和回放，提供逐笔 trades、L2 orderbook、ticker、mark price/funding、open interest、liquidations 等数据，覆盖 spot 与 derivatives 的多个交易所。数据通常按 UTC 小时拆分为 Parquet/Zstd 文件，可用 Python SDK、REST API 或 S3/Flat File 获取。
 
-推荐路由：
-
-1. 用当前文档、SDK 元数据和 symbols discovery 确认精确 exchange ID、data type 和 symbol。
-2. 检查目标小时的 publication/ingestion status；它只说明发布健康，不证明某个品种的历史完整性。
-3. 先获取一个小时文件，检查实际 schema、行数、时间范围、字段精度和时间单位。
-4. 研究级批量任务先 dry-run，估算文件数、字节数、磁盘和并发；再用有界并发下载并保存失败对象清单。
-5. 研究结果记录对象路径、下载时间、哈希、SDK/API 版本、数据缺口和 correction/gap 页面检查时间。
-
-访问方式按规模选择：Python SDK 适合 DataFrame/Notebook；REST 适合精确文件与跨语言脚本；S3/Flat File 适合多品种、多日期和列式本地查询。匿名 REST 访问存在限流，应读取 RateLimit/Retry-After，不能无限重试。
+仅在选用该来源时核对当前官方文档、发现接口、对象实际 schema 和发布/修订状态；不要把本适配示例当作跨供应商默认。按前述使用记录保存版本与核验日期，具体数据验收沿用 [质量闸门](market-data-quality-gates.md)，快照格式沿用 [数据追踪](data-provenance-and-snapshots.md)。按规模选择 SDK、REST 或批量对象访问，遵守实际限流并保留失败清单。
 
 ## 3. 数据集到研究问题
 

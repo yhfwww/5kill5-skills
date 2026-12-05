@@ -6,7 +6,7 @@
 
 | 层次 | 可选工具/入口 | 边界 |
 |---|---|---|
-| 数据采集 | 交易所原生行情接口、[CCXT](ccxt-data-adapter.md)、[CryptoHFTData](cryptohftdata-adapter.md) 或其他来源 | CCXT 是访问客户端，实际来源仍为对应交易所；供应方的数据覆盖与质量分别验证。 |
+| 数据采集 | [交易所原生行情接口](native-exchange-data.md)、[CCXT](ccxt-data-adapter.md)、[CryptoHFTData](cryptohftdata-adapter.md) 或其他来源 | CCXT 是访问客户端，实际来源仍为对应交易所；供应方的数据覆盖与质量分别验证。 |
 | 研究计算 | [Qlib](qlib-research.md) 或项目现有分析/回测工具 | 消费已验收数据，完成特征、训练和评估；不要求搭配某个采集工具，也不负责真实订单。 |
 | 实盘执行与账户事实 | 交易所原生交易/账户接口或相应官方 SDK | 下单、回报与对账边界以 [执行与运行时安全](execution-and-runtime.md) 为准；数据读取成功不代表执行链路通过。 |
 

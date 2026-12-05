@@ -9,9 +9,10 @@
 ```json
 {
   "snapshot_id": "provider-venue-dataset-utc-range-hash",
-  "provider": "CryptoHFTData",
+  "provider": "actual-data-provider",
+  "client": "access-client-or-library",
   "client_version": "...",
-  "access_method": "python-sdk|rest|s3",
+  "access_method": "sdk|rest|websocket|object-storage|local-file",
   "exchange": "...",
   "market_type": "spot|derivatives",
   "data_types": ["trades"],
@@ -40,7 +41,7 @@ data_snapshot_id → feature/build version → signal → risk.decision → orde
 
 ## 3. 修订管理
 
-每次研究重跑前检查供应商的数据缺口和修订页。若文件沿用相同对象路径但内容可能改变，必须重新校验哈希并生成新的 snapshot ID。受影响实验应标记旧结果是否失效、是否重跑以及新旧结果差异；不能静默覆盖研究报告。
+重跑前按来源可用的修订说明、对象版本或内容哈希核查输入；不假定所有来源都有修订页。相同对象路径不代表内容相同，变化的输入必须生成新 snapshot ID。受影响实验应标记旧结果是否失效、是否重跑以及新旧结果差异；不能静默覆盖研究报告。
 
 ## 4. 交付报告
 
